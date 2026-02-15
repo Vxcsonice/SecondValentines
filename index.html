@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Letter for Yleah</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+  background: linear-gradient(135deg,#fbc2eb,#f9c5d1);
+  font-family: 'Georgia', serif;
+  /* REMOVED overflow: hidden; */
+}
+.typing {
+  border-right: 2px solid #c05621;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.fade-in {
+  animation: fadeIn 1s forwards;
+}
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+.polaroid {
+  background: white;
+  padding: 8px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  border-radius: 8px;
+  transform: rotate(var(--angle));
+  position: relative;
+}
+.polaroid::before {
+  content:"";
+  position:absolute;
+  top:-5px; left:50%;
+  width:60px; height:15px;
+  background:rgba(255,255,255,0.8);
+  transform:translateX(-50%) rotate(-2deg);
+}
+.heart {
+  position: fixed; /* changed from absolute */
+  width: 20px; 
+  height: 20px;
+  background: rgba(252,165,165,0.7);
+  clip-path: polygon(50% 0%, 61% 12%, 75% 12%, 88% 25%, 88% 37%, 75% 50%, 50% 75%, 25% 50%, 12% 37%, 12% 25%, 25% 12%, 39% 12%);
+  animation: floatUp linear infinite;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(1);}
+  50% { transform: translateY(50vh) scale(1.2);}
+  100% { transform: translateY(-10vh) scale(1);}
+}
+</style>
+</head>
+<body class="flex justify-center min-h-screen p-6">
+
+<!-- Floating hearts container -->
+<div id="heartsContainer"></div>
+
+<div class="bg-white/70 backdrop-blur-md shadow-2xl rounded-3xl max-w-3xl w-full p-8 flex flex-col gap-6 relative z-10">
+
+  <!-- Background music -->
+  <audio id="bgMusic" src="src/SAGIP JAN ROBERTS (LYRICS) (mp3cut.net).mp3" loop></audio>
+
+  <!-- Letter content -->
+  <div id="letter" class="text-rose-900 text-lg leading-relaxed typing"></div>
+
+  <!-- Photos as Polaroids -->
+  <div id="photoContainer" class="flex flex-col gap-6"></div>
+
+  <!-- Secret message button -->
+  <div class="flex justify-center mt-4">
+    <button id="revealBtn" class="bg-rose-500 text-white px-4 py-2 rounded-xl hover:bg-rose-600 transition">
+      Press ME
+    </button>
+  </div>
+
+  <!-- Secret message -->
+  <div id="secret" class="mt-6 text-center text-lg font-semibold text-rose-700 opacity-0">
+    No matter where life takes us, my heart will always remember the way it felt the first time it saw you.
+    I LOVE YOU ALWAYS AND FOREEVER
+  </div>
+
+  <!-- Sub link to pic.html -->
+  <div class="flex justify-center mt-6">
+    <a href="pic.html" class="text-rose-600 underline hover:text-rose-800 transition">
+      View More Memories →
+    </a>
+  </div>
+
+</div>
+
+<script>
+const letterText = `Yleah,
+
+The first time I saw you, my world did not stop. 
+But something inside me did. It softened. It trembled. It melted in a way I did not understand.
+
+You did not try to be unforgettable. And yet, you became exactly that.
+
+Every glance from you feels like warmth spreading through places in me I did not know were cold.
+
+Every day, I find myself wishing you were beside me. Not sometimes. Not occasionally. Every single day.
+
+This letter is my heart, Yleah. And it wants you to see it fully.
+`;
+
+const photos = [
+  {src:"2.jpg", angle:"-2deg"},
+  {src:"1.jpg", angle:"3deg"},
+  {src:"3.jpg", angle:"-1deg"},
+  {src:"4.jpg", angle:"2deg"},
+  {src:"5.jpg", angle:"-3deg"},
+  {src:"6.jpg", angle:"1deg"},
+  {src:"7.jpg", angle:"-2deg"}
+];
+
+
+const letterEl = document.getElementById('letter');
+const photoContainer = document.getElementById('photoContainer');
+let i = 0;
+let photoIndex = 0;
+
+const heartsContainer = document.getElementById('heartsContainer');
+
+for(let h=0;h<15;h++){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random()*window.innerWidth+'px';
+  heart.style.animationDuration = (5+Math.random()*4)+'s';
+  heartsContainer.appendChild(heart);
+}
+
+function typeLetter() {
+  if(i < letterText.length){
+    letterEl.innerHTML += letterText.charAt(i);
+    i++;
+
+    if(photoIndex < photos.length && i > (photoIndex+1)*90){
+      const div = document.createElement('div');
+      div.className = "polaroid mx-auto fade-in";
+      div.style.setProperty('--angle', photos[photoIndex].angle);
+      const img = document.createElement('img');
+      img.src = photos[photoIndex].src;
+      img.className="rounded-xl shadow-xl w-64";
+      div.appendChild(img);
+      photoContainer.appendChild(div);
+      photoIndex++;
+    }
+
+    setTimeout(typeLetter,40);
+  }
+}
+
+document.addEventListener('click', function startMusic(){
+  const music = document.getElementById('bgMusic');
+  if(music.paused) music.play();
+  document.removeEventListener('click', startMusic);
+  typeLetter();
+});
+
+document.getElementById('revealBtn').addEventListener('click',()=>{
+  const secret = document.getElementById('secret');
+  secret.classList.add('fade-in');
+  secret.classList.remove('opacity-0');
+});
+</script>
+
+</body>
+</html>
